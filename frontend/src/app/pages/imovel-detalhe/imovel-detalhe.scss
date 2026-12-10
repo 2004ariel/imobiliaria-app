@@ -1,73 +1,93 @@
 .voltar {
   display: inline-block;
-  margin: 8px 0 16px;
+  margin: 0 0 16px;
+  color: var(--texto);
+  font-weight: 500;
 }
 
 .detalhe {
   display: grid;
-  grid-template-columns: 1fr 360px;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 48px;
   align-items: start;
 }
 
-// celular: formulário vai para baixo
-@media (max-width: 800px) {
+// celular/tablet: coluna lateral vai para baixo
+@media (max-width: 900px) {
   .detalhe {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
 }
 
 .principal {
   min-width: 0;
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 16px;
 
   h2 {
-    margin: 8px 0 4px;
+    margin: 0 0 4px;
+    font-size: 1.75rem;
+  }
+
+  h3 {
+    margin: 28px 0 8px;
+    padding-top: 24px;
+    border-top: 1px solid var(--borda);
+    font-size: 1.15rem;
   }
 }
 
+// galeria grande
 .foto-grande {
+  display: block;
   width: 100%;
-  max-height: 420px;
+  aspect-ratio: 16 / 10;
+  max-height: 520px;
   object-fit: cover;
-  border-radius: 6px;
-  background: #e9edf2;
+  border-radius: var(--raio);
+  background: #f2f2f2;
 }
 
 .sem-foto {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 240px;
-  color: #8a9bb3;
+  height: 280px;
+  aspect-ratio: auto;
+  color: var(--texto-suave);
 }
 
 .miniaturas {
   display: flex;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 10px;
   overflow-x: auto;
 
   button {
+    flex-shrink: 0;
     padding: 0;
     border: 2px solid transparent;
-    border-radius: 4px;
+    border-radius: 10px;
     background: none;
     cursor: pointer;
+    opacity: 0.75;
+    transition: opacity 0.15s;
+
+    &:hover,
+    &.ativa {
+      opacity: 1;
+    }
 
     &.ativa {
-      border-color: #1f3a5f;
+      border-color: var(--cor);
     }
   }
 
   img {
     display: block;
-    width: 80px;
-    height: 60px;
+    width: 88px;
+    height: 66px;
     object-fit: cover;
+    border-radius: 8px;
   }
 }
 
@@ -76,30 +96,38 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin-top: 16px;
+  margin: 20px 0 8px;
 }
 
 .finalidade {
   display: inline-block;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: #e8f0fe;
-  font-size: 0.85rem;
-}
-
-.preco {
-  margin: 8px 0;
-  font-size: 1.6rem;
-  font-weight: bold;
-  color: #1a7f37;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--cor-clara);
+  color: #08665f;
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 .numeros {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: 12px;
+  margin: 20px 0 0;
   padding: 0;
   list-style: none;
+
+  li {
+    padding: 10px 14px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+  }
+
+  strong {
+    color: var(--texto);
+  }
 }
 
 .texto-longo {
@@ -109,18 +137,44 @@
 .lateral {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
   min-width: 0;
 }
 
-.contato,
-.oferta {
+@media (min-width: 901px) {
+  .lateral {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.reserva,
+.contato {
   max-width: none;
   margin: 0;
+  box-shadow: var(--sombra-forte);
 
   h3 {
     margin-top: 0;
   }
+}
+
+.preco {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+  font-weight: 700;
+
+  .periodo {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--texto-suave);
+  }
+}
+
+.oferta {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--borda);
 }
 
 // no form-card o .btn ocupa a largura toda; aqui os dois botões dividem a linha
@@ -142,17 +196,17 @@
 }
 
 .btn-favorito {
-  padding: 6px 14px;
-  color: #b00020;
+  width: auto;
+  padding: 6px 16px;
 }
 
 .aviso {
   padding: 16px;
-  color: #555;
+  color: var(--texto-suave);
 }
 
 .erro {
-  color: #b00020;
-  background: #fdecea;
-  border-radius: 8px;
+  color: var(--erro);
+  background: #fdf0ec;
+  border-radius: var(--raio);
 }

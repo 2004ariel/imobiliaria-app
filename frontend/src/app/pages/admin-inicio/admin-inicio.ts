@@ -90,7 +90,7 @@ export class AdminInicio implements OnInit {
     const bairros = painel.imoveisPorBairro;
     this.graficoBairros.set(soma(bairros) === 0 ? null : {
       labels: bairros.map((b) => b.nome),
-      datasets: [{ data: bairros.map((b) => b.total), label: 'Imóveis', backgroundColor: '#1f3a5f', borderRadius: 4 }]
+      datasets: [{ data: bairros.map((b) => b.total), label: 'Imóveis', backgroundColor: '#0fb5a8', borderRadius: 6 }]
     });
 
     const ofertas = painel.ofertasPorSituacao;

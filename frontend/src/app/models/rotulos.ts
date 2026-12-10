@@ -80,16 +80,16 @@ export function rotuloFinalidade(finalidade: string): string {
 
 // cores dos gráficos do painel (mesma ideia dos selos, em tom mais forte para o gráfico)
 export const COR_GRAFICO_STATUS_OFERTA: Record<string, string> = {
-  PENDENTE: '#d49b00',
-  ACEITA: '#1a7f37',
-  EM_ESPERA: '#3b6db3',
-  RECUSADA: '#b00020',
-  CANCELADA: '#8a8f98'
+  PENDENTE: '#f2994a',
+  ACEITA: '#0fb5a8',
+  EM_ESPERA: '#7fd8d0',
+  RECUSADA: '#4a4a4a',
+  CANCELADA: '#c4c4c4'
 };
 
 export const COR_GRAFICO_FINALIDADE: Record<string, string> = {
-  VENDA: '#1f3a5f',
-  ALUGUEL: '#e07a1f'
+  VENDA: '#0fb5a8',
+  ALUGUEL: '#f2994a'
 };
 
 export const OPCOES_STATUS_IMOVEL = Object.entries(STATUS_IMOVEL).map(([valor, rotulo]) => ({ valor, rotulo }));

@@ -5,14 +5,6 @@
 .card {
   position: relative;
   height: 100%;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  overflow: hidden;
-  background: #fff;
-
-  &:hover {
-    border-color: #1f3a5f;
-  }
 }
 
 .card-link {
@@ -20,77 +12,127 @@
   color: inherit;
   text-decoration: none;
 
-  h3 {
-    margin: 8px 0;
-    font-size: 1.1rem;
+  &:hover {
+    color: inherit;
   }
 
-  .tipo,
-  .bairro {
-    margin: 0 0 4px;
-    color: #666;
+  &:hover .foto-capa {
+    transform: scale(1.04);
   }
 
-  .preco {
-    margin: 8px 0 0;
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: #1a7f37;
+  &:focus-visible {
+    outline: 2px solid var(--cor);
+    outline-offset: 4px;
+    border-radius: var(--raio);
   }
+}
+
+// foto 4:3 com cantos arredondados; o zoom do hover fica preso dentro dela
+.foto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--raio);
+  background: #f2f2f2;
 }
 
 .foto-capa {
   display: block;
   width: 100%;
-  height: 140px;
+  height: 100%;
   object-fit: cover;
-  background: #e9edf2;
+  transition: transform 0.35s ease;
 }
 
 .foto-placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 140px;
-  background: #e9edf2;
-  color: #8a9bb3;
-}
-
-.card-corpo {
-  padding: 16px;
+  height: 100%;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
 }
 
 .selos {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 60px;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+
+  .selo-status,
+  .finalidade {
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  }
 }
 
 .finalidade {
   display: inline-block;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: #e8f0fe;
-  font-size: 0.85rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--texto);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
+.card-corpo {
+  padding: 12px 2px 0;
+
+  h3 {
+    margin: 0 0 2px;
+    font-size: 1rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 0.92rem;
+  }
+
+  .preco {
+    margin-top: 6px;
+    color: var(--texto);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .periodo {
+    font-weight: 400;
+  }
+}
+
+// coração no canto superior direito da foto
 .btn-favorito {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 40px;
-  height: 40px;
+  top: 10px;
+  right: 10px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: none;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.92);
-  color: #b00020;
-  font-size: 1.4rem;
+  color: var(--texto);
+  font-size: 1.3rem;
   line-height: 1;
   cursor: pointer;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s;
 
   &:hover {
-    background: #fff;
+    transform: scale(1.08);
+  }
+
+  &.ativo {
+    color: #e0245e;
   }
 
   &:disabled {
@@ -100,8 +142,7 @@
 }
 
 .erro-favorito {
-  margin: 0;
-  padding: 0 16px 12px;
-  color: #b00020;
+  margin: 6px 0 0;
+  color: var(--erro);
   font-size: 0.85rem;
 }

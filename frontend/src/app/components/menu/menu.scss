@@ -1,42 +1,61 @@
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: block;
+}
+
 .menu {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 16px;
-  background: #1f3a5f;
-  padding: 12px 24px;
+  gap: 8px 24px;
+  background: #fff;
+  border-bottom: 1px solid var(--borda);
+  padding: 14px 40px;
 }
 
 .logo {
-  color: #fff;
+  color: var(--cor);
   font-size: 1.4rem;
-  font-weight: bold;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   text-decoration: none;
+
+  &:hover {
+    color: var(--cor-escura);
+  }
 }
 
 nav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 16px;
+  gap: 4px 20px;
 
   a {
-    color: #d6e2f0;
+    color: var(--texto);
+    font-size: 0.95rem;
+    font-weight: 500;
     text-decoration: none;
-    padding: 4px 0;
+    padding: 6px 0;
     border-bottom: 2px solid transparent;
 
-    &:hover,
+    &:hover {
+      color: var(--texto);
+      border-bottom-color: var(--borda);
+    }
+
     &.ativo {
-      color: #fff;
-      border-bottom-color: #fff;
+      color: var(--texto);
+      border-bottom-color: var(--cor);
     }
   }
 }
 
 .usuario {
-  color: #d6e2f0;
+  color: var(--texto-suave);
   font-size: 0.85rem;
   max-width: 200px;
   overflow: hidden;
@@ -45,19 +64,34 @@ nav {
 }
 
 .btn-sair {
-  background: transparent;
-  color: #fff;
-  border: 1px solid #d6e2f0;
-  border-radius: 4px;
-  padding: 4px 12px;
+  background: #fff;
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid #b0b0b0;
+  border-radius: 999px;
+  padding: 6px 16px;
   cursor: pointer;
+  transition: box-shadow 0.15s;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.1);
+    box-shadow: var(--sombra);
+    border-color: var(--texto);
+  }
+}
+
+@media (max-width: 900px) {
+  .menu {
+    padding: 12px 24px;
   }
 }
 
 @media (max-width: 600px) {
+  :host {
+    position: static;
+  }
+
   .menu {
     padding: 12px 16px;
   }
@@ -65,7 +99,7 @@ nav {
   // celular: links ocupam a linha de baixo inteira e quebram sem estourar
   nav {
     width: 100%;
-    gap: 4px 14px;
+    gap: 4px 16px;
   }
 
   .usuario {

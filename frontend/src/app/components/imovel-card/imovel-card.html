@@ -1,25 +1,27 @@
 <article class="card">
   <a class="card-link" [routerLink]="['/imoveis', imovel().id]">
-    @if (imovel().fotoCapa; as capa) {
-      <img class="foto-capa" [src]="urlCapa(capa)" [alt]="imovel().titulo" loading="lazy" />
-    } @else {
-      <div class="foto-placeholder">Sem foto</div>
-    }
-    <div class="card-corpo">
+    <div class="foto">
+      @if (imovel().fotoCapa; as capa) {
+        <img class="foto-capa" [src]="urlCapa(capa)" [alt]="imovel().titulo" loading="lazy" />
+      } @else {
+        <div class="foto-placeholder">Sem foto</div>
+      }
       <div class="selos">
         @if (imovel().finalidade) {
           <span class="finalidade">{{ imovel().finalidade }}</span>
         }
         <span class="selo-status" [class]="classeStatus(imovel().status)">{{ rotuloStatus(imovel().status) }}</span>
       </div>
+    </div>
+    <div class="card-corpo">
       <h3>{{ imovel().titulo }}</h3>
       <p class="tipo">{{ imovel().tipoImovel?.nome ?? 'Tipo não informado' }}</p>
       <p class="bairro">
-        {{ imovel().bairro?.nome ?? 'Bairro não informado' }}@if (imovel().bairro?.cidade) {, {{ imovel().bairro?.cidade }}}
+        {{ imovel().bairro?.nome ?? 'Bairro não informado' }}@if (imovel().bairro?.cidade) { · {{ imovel().bairro?.cidade }}}
       </p>
       <p class="preco">
         @if (precoPrincipal(imovel()); as preco) {
-          {{ preco | currency: 'BRL' }}@if (ehAluguel(imovel())) { /mês}
+          {{ preco | currency: 'BRL' : 'symbol' : '1.0-0' }}@if (ehAluguel(imovel())) { <span class="periodo">/ mês</span>}
         } @else {
           Preço sob consulta
         }

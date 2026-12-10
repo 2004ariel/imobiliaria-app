@@ -54,16 +54,6 @@
         {{ imovel.bairro?.nome ?? 'Bairro não informado' }}@if (imovel.bairro?.cidade) {, {{ imovel.bairro?.cidade }}/{{ imovel.bairro?.estado }}}
       </p>
 
-      <p class="preco">
-        @if (precoPrincipal(imovel); as preco) {
-          {{ preco | currency: 'BRL' }}@if (ehAluguel(imovel)) { /mês}
-        } @else {
-          Preço sob consulta
-        }
-      </p>
-      @if (!ehAluguel(imovel) && imovel.precoVenda && imovel.precoAluguel) {
-        <p class="texto-suave">Também para aluguel: {{ imovel.precoAluguel | currency: 'BRL' }}/mês</p>
-      }
 
       <ul class="numeros">
         <li><strong>{{ imovel.dormitorios ?? 0 }}</strong> dormitório(s)</li>
@@ -95,61 +85,74 @@
     </section>
 
     <aside class="lateral">
-      <!-- oferta: cliente em imóvel disponível; visitante é convidado a entrar; admin não vê -->
-      @if (imovel.status === 'DISPONIVEL' && auth.getRole() !== 'ADMIN') {
-        <section class="form-card oferta">
-          <h3>Fazer oferta</h3>
-
-          @if (!auth.usuario()) {
-            <p>
-              <a [routerLink]="['/login']" [queryParams]="{ voltar: '/imoveis/' + imovel.id }">Entre para fazer uma oferta</a>
-            </p>
-          } @else if (auth.ehCliente()) {
-            @if (tiposDeOferta(imovel).length === 0) {
-              <p class="texto-suave">Este imóvel ainda não tem preço para receber ofertas.</p>
-            } @else if (!mostrarOferta()) {
-              <button type="button" class="btn" (click)="mostrarOferta.set(true)">Fazer oferta</button>
-            } @else {
-              @if (erroOferta()) {
-                <p class="msg msg-erro">{{ erroOferta() }}</p>
-              }
-
-              <form [formGroup]="oferta" (ngSubmit)="enviarOferta()" novalidate>
-                <div class="campo">
-                  <label for="tipoOferta">Tipo</label>
-                  <select id="tipoOferta" formControlName="tipo">
-                    @for (tipo of tiposDeOferta(imovel); track tipo) {
-                      <option [value]="tipo">{{ rotuloTipo(tipo) }}</option>
-                    }
-                  </select>
-                </div>
-
-                <div class="campo">
-                  <label for="valorProposto">Valor proposto (R$)</label>
-                  <input id="valorProposto" type="number" min="0.01" step="0.01" inputmode="decimal" formControlName="valorProposto" />
-                  @if (oferta.controls.valorProposto.touched && oferta.controls.valorProposto.hasError('required')) {
-                    <small class="erro-campo">Informe o valor.</small>
-                  } @else if (oferta.controls.valorProposto.touched && oferta.controls.valorProposto.hasError('min')) {
-                    <small class="erro-campo">O valor precisa ser maior que zero.</small>
-                  }
-                </div>
-
-                <div class="campo">
-                  <label for="mensagemOferta">Mensagem (opcional)</label>
-                  <textarea id="mensagemOferta" rows="3" formControlName="mensagem"></textarea>
-                </div>
-
-                <div class="botoes">
-                  <button type="submit" class="btn" [disabled]="enviandoOferta()">
-                    {{ enviandoOferta() ? 'Enviando...' : 'Enviar oferta' }}
-                  </button>
-                  <button type="button" class="btn btn-secundario" (click)="mostrarOferta.set(false)">Fechar</button>
-                </div>
-              </form>
-            }
+      <!-- cartão de preço + oferta: cliente em imóvel disponível; visitante é convidado a entrar; admin não vê a oferta -->
+      <section class="form-card reserva">
+        <p class="preco">
+          @if (precoPrincipal(imovel); as preco) {
+            {{ preco | currency: 'BRL' : 'symbol' : '1.0-0' }}@if (ehAluguel(imovel)) { <span class="periodo">/ mês</span>}
+          } @else {
+            Preço sob consulta
           }
-        </section>
-      }
+        </p>
+        @if (!ehAluguel(imovel) && imovel.precoVenda && imovel.precoAluguel) {
+          <p class="texto-suave">Também para aluguel: {{ imovel.precoAluguel | currency: 'BRL' : 'symbol' : '1.0-0' }} / mês</p>
+        }
+
+        @if (imovel.status === 'DISPONIVEL' && auth.getRole() !== 'ADMIN') {
+          <div class="oferta">
+            <h3>Fazer oferta</h3>
+
+            @if (!auth.usuario()) {
+              <p>
+                <a [routerLink]="['/login']" [queryParams]="{ voltar: '/imoveis/' + imovel.id }">Entre para fazer uma oferta</a>
+              </p>
+            } @else if (auth.ehCliente()) {
+              @if (tiposDeOferta(imovel).length === 0) {
+                <p class="texto-suave">Este imóvel ainda não tem preço para receber ofertas.</p>
+              } @else if (!mostrarOferta()) {
+                <button type="button" class="btn" (click)="mostrarOferta.set(true)">Fazer oferta</button>
+              } @else {
+                @if (erroOferta()) {
+                  <p class="msg msg-erro">{{ erroOferta() }}</p>
+                }
+
+                <form [formGroup]="oferta" (ngSubmit)="enviarOferta()" novalidate>
+                  <div class="campo">
+                    <label for="tipoOferta">Tipo</label>
+                    <select id="tipoOferta" formControlName="tipo">
+                      @for (tipo of tiposDeOferta(imovel); track tipo) {
+                        <option [value]="tipo">{{ rotuloTipo(tipo) }}</option>
+                      }
+                    </select>
+                  </div>
+
+                  <div class="campo">
+                    <label for="valorProposto">Valor proposto (R$)</label>
+                    <input id="valorProposto" type="number" min="0.01" step="0.01" inputmode="decimal" formControlName="valorProposto" />
+                    @if (oferta.controls.valorProposto.touched && oferta.controls.valorProposto.hasError('required')) {
+                      <small class="erro-campo">Informe o valor.</small>
+                    } @else if (oferta.controls.valorProposto.touched && oferta.controls.valorProposto.hasError('min')) {
+                      <small class="erro-campo">O valor precisa ser maior que zero.</small>
+                    }
+                  </div>
+
+                  <div class="campo">
+                    <label for="mensagemOferta">Mensagem (opcional)</label>
+                    <textarea id="mensagemOferta" rows="3" formControlName="mensagem"></textarea>
+                  </div>
+
+                  <div class="botoes">
+                    <button type="submit" class="btn" [disabled]="enviandoOferta()">
+                      {{ enviandoOferta() ? 'Enviando...' : 'Enviar oferta' }}
+                    </button>
+                    <button type="button" class="btn btn-secundario" (click)="mostrarOferta.set(false)">Fechar</button>
+                  </div>
+                </form>
+              }
+            }
+          </div>
+        }
+      </section>
 
       <!-- contato -->
       <section class="form-card contato">
