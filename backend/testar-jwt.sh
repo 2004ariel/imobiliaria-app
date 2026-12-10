@@ -1,7 +1,10 @@
 #!/bin/bash
-# Testa autenticação/autorização JWT. Requer a app rodando, curl e jq.
+# Testa autenticação/autorização JWT. Requer a app rodando, curl, jq e o cliente mysql.
+# Cria admin@t.com e user@t.com (senha 1234); o admin é promovido direto no banco,
+# porque o cadastro público sempre cria USER.
 # Uso: ./testar-jwt.sh [url]   (padrão http://localhost:8080)
 
+cd "$(dirname "$0")"
 B=${1:-http://localhost:8080}
 J='Content-Type: application/json'
 FALHAS=0
@@ -15,12 +18,20 @@ check() {
 # status() faz a requisição e devolve só o código HTTP
 status() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
 
-# 1. register (409 = já existe, tudo bem)
+# SQL no banco da app (senha lida do properties, sem imprimir)
+sql() {
+    local senha
+    senha=$(grep '^spring.datasource.password=' src/main/resources/application.properties | cut -d= -f2-)
+    MYSQL_PWD="$senha" mysql -uroot restaurante -N -e "$1"
+}
+
+# 1. register (409 = já existe, tudo bem) e promoção do admin no banco
 for u in "admin@t.com ADMIN" "user@t.com USER"; do
     set -- $u
     status -X POST $B/public/register -H "$J" \
-        -d "{\"nome\":\"$2 teste\",\"email\":\"$1\",\"password\":\"1234\",\"role\":\"$2\"}" > /dev/null
+        -d "{\"nome\":\"$2 teste\",\"email\":\"$1\",\"password\":\"1234\"}" > /dev/null
 done
+sql "UPDATE usuarios SET tipo = 'ADMIN' WHERE email = 'admin@t.com'"
 
 # 2. login
 login() { curl -s -X POST $B/public/login -H "$J" -d "{\"email\":\"$1\",\"password\":\"1234\"}" | jq -r '.token // empty'; }
@@ -28,6 +39,15 @@ ADMIN=$(login admin@t.com)
 USER=$(login user@t.com)
 [ -z "$ADMIN" ] || [ -z "$USER" ] && { echo "FALHOU  login (sem token) - a app está rodando?"; exit 1; }
 echo "OK      login ADMIN e USER (tokens recebidos)"
+
+# cadastro público não aceita perfil: mandar "role":"ADMIN" cria um USER comum
+sql "DELETE FROM usuarios WHERE email = 'invasor@t.com'"
+check "register com role ADMIN no body"  200 $(status -X POST $B/public/register -H "$J" \
+    -d '{"nome":"Invasor teste","email":"invasor@t.com","password":"1234","role":"ADMIN"}')
+INVASOR=$(login invasor@t.com)
+check "  ...vira USER (GET /users)"      403 $(status $B/users -H "Authorization: Bearer $INVASOR")
+check "  ...tipo gravado no banco"       USER $(sql "SELECT tipo FROM usuarios WHERE email = 'invasor@t.com'")
+sql "DELETE FROM usuarios WHERE email = 'invasor@t.com'"
 
 # 3. casos
 check "GET /users sem token"        401 $(status $B/users)

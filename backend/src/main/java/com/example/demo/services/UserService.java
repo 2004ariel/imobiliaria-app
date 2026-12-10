@@ -114,7 +114,7 @@ public class UserService {
         model.setNome(dto.nome());
         model.setEmail(dto.email());
         model.setSenha(passwordEncoder.encode(dto.password()));
-        model.setTipo(dto.role() != null ? dto.role() : TipoUsuario.USER);
+        model.setTipo(TipoUsuario.USER); // nunca vem do body: ninguém se cadastra como ADMIN
         return userRepository.save(model);
     }
 

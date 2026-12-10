@@ -52,7 +52,7 @@ Com o backend rodando, `./testar-jwt.sh` cria os usuários de teste (senha `1234
 - `admin@t.com` / `1234`: administrador
 - `user@t.com` / `1234`: cliente
 
-Qualquer pessoa também pode se cadastrar pela tela "Cadastrar" (vira cliente).
+O cadastro público (tela "Cadastrar" ou `POST /public/register`) sempre cria cliente, mesmo que o corpo mande um perfil. Por isso o `testar-jwt.sh` promove o `admin@t.com` direto no banco. Depois disso, o admin pode trocar o perfil de outros usuários na tela Usuários.
 
 Scripts em `backend/`, sempre com o backend rodando e depois do `testar-jwt.sh`. Cada um cria os próprios dados e apaga tudo no final:
 

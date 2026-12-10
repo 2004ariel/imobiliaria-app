@@ -45,7 +45,7 @@ echo "isto não é um pdf" > "$TMP/falso.pdf"
 
 # 1. logins
 curl -s -o /dev/null -X POST $B/public/register -H "$J" \
-    -d '{"nome":"Cliente 2 teste","email":"cliente2@t.com","password":"1234","role":"COMPRADOR"}'
+    -d '{"nome":"Cliente 2 teste","email":"cliente2@t.com","password":"1234"}'
 login() { curl -s -X POST $B/public/login -H "$J" -d "{\"email\":\"$1\",\"password\":\"1234\"}" | jq -r '.token // empty'; }
 ADMIN=$(login admin@t.com)
 USER=$(login user@t.com)
