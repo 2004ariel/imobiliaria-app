@@ -1,3 +1,6 @@
 # Copie para mail.properties (fora do git) e preencha com as credenciais SMTP do Mailgun
 MAIL_USERNAME=seu-usuario@sandboxXXXX.mailgun.org
 MAIL_PASSWORD=sua-senha-smtp
+# Opcional: para onde vai o contato "saber mais" (padrão ariihyou12@gmail.com).
+# No sandbox do Mailgun só chega em destinatário autorizado.
+# imobiliaria.email.contato=contato@suaimobiliaria.com

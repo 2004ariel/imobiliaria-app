@@ -5,29 +5,33 @@
 </head>
 <body style="font-family: Arial, sans-serif;">
     <div style="padding: 20px;">
-        <h2>
-            Olá, <span th:text="${cliente.nome}">Cliente</span>!
-        </h2>
+        <h2>Novo contato pelo site</h2>
+        <p>
+            <strong th:text="${cliente.nome}">Visitante</strong> tem interesse no imóvel abaixo.
+            Responda este e-mail para falar com ele(a).
+        </p>
 
-        <p th:text="${mensagem}">Mensagem da imobiliária</p>
+        <h3>Mensagem</h3>
+        <p style="white-space: pre-line;" th:text="${cliente.mensagem}">Mensagem do visitante</p>
 
-        <h3 th:text="${imovel.titulo}">Título do imóvel</h3>
+        <h3>Contato do visitante</h3>
         <ul>
-            <li>Descrição: <span th:text="${imovel.descricao}"></span></li>
-            <li>Preço de venda: R$ <span th:text="${imovel.precoVenda}"></span></li>
-            <li>Preço de aluguel: R$ <span th:text="${imovel.precoAluguel}"></span></li>
+            <li>Nome: <span th:text="${cliente.nome}"></span></li>
+            <li>E-mail: <span th:text="${cliente.email}"></span></li>
+            <li>Telefone: <span th:text="${cliente.telefone} ?: 'não informado'"></span></li>
+        </ul>
+
+        <h3>Imóvel <span th:text="'#' + ${imovel.id} + ' - ' + ${imovel.titulo}">#1 - Título</span></h3>
+        <ul>
+            <li>Tipo: <span th:text="${imovel.tipoImovel?.nome}"></span></li>
+            <li>Finalidade: <span th:text="${imovel.finalidade}"></span></li>
+            <li th:if="${imovel.precoVenda != null}">Preço de venda: R$ <span th:text="${#numbers.formatDecimal(imovel.precoVenda, 1, 'POINT', 2, 'COMMA')}"></span></li>
+            <li th:if="${imovel.precoAluguel != null}">Aluguel: R$ <span th:text="${#numbers.formatDecimal(imovel.precoAluguel, 1, 'POINT', 2, 'COMMA')}"></span>/mês</li>
             <li>Dormitórios: <span th:text="${imovel.dormitorios}"></span></li>
             <li>Banheiros: <span th:text="${imovel.banheiros}"></span></li>
             <li>Garagem: <span th:text="${imovel.garagem}"></span></li>
-            <li>Endereço: <span th:text="${imovel.endereco + ', ' + imovel.numero}"></span></li>
+            <li>Endereço: <span th:text="${imovel.endereco} + ', ' + ${imovel.numero}"></span></li>
             <li>Bairro: <span th:text="${imovel.bairro?.nome}"></span></li>
-        </ul>
-
-        <h3>Seus dados</h3>
-        <ul>
-            <li>Telefone: <span th:text="${cliente.telefone}"></span></li>
-            <li>Email: <span th:text="${cliente.email}"></span></li>
-            <li>Mensagem: <span th:text="${cliente.mensagem}"></span></li>
         </ul>
     </div>
 </body>

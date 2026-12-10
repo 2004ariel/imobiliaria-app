@@ -40,6 +40,12 @@ public class EmailService {
     // template = caminho dentro de src/main/resources/templates, sem o .html (ex.: "email/template")
     public void enviarEmailComTemplate(String para, String assunto, String template,
                                        Map<String, Object> variaveis) throws MessagingException {
+        enviarEmailComTemplate(para, null, assunto, template, variaveis);
+    }
+
+    // responderPara vira o Reply-To (ex.: o visitante do "saber mais"); null = sem Reply-To
+    public void enviarEmailComTemplate(String para, String responderPara, String assunto, String template,
+                                       Map<String, Object> variaveis) throws MessagingException {
         Context context = new Context();
         context.setVariables(variaveis);
 
@@ -49,6 +55,9 @@ public class EmailService {
         MimeMessageHelper helper = new MimeMessageHelper(mime, true, "UTF-8");
         helper.setFrom(remetente);
         helper.setTo(para);
+        if (responderPara != null) {
+            helper.setReplyTo(responderPara);
+        }
         helper.setSubject(assunto);
         helper.setText(html, true);
 
