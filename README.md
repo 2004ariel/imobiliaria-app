@@ -1,20 +1,16 @@
 # Imobiliária — Trabalho Final (Programação Web IV, IFFar)
 
-Sistema de imobiliária com backend em Spring Boot (API REST + JWT) e frontend em Angular.
+Sistema de imobiliária: vitrine pública de imóveis, área do cliente (ofertas, favoritos, contratos) e área do administrador (cadastros, ofertas, contratos e painel).
 
-## Estrutura
-
-```
-backend/   API Spring Boot (Java 17, MySQL, JWT, upload de fotos, e-mail)
-frontend/  Angular (lista de imóveis; demais telas em construção)
-docs/      Anotações das aulas e enunciado do trabalho (docs/aulas.md)
-```
+- **backend/**: Spring Boot 4.1 (Java 17), MySQL, JPA, Spring Security + JWT (java-jwt), e-mail com Mailgun + Thymeleaf. Porta 8080.
+- **frontend/**: Angular 22 (componentes standalone). Porta 4200.
 
 ## Pré-requisitos
 
-- Java 17 e Maven (ou o `./mvnw` incluso)
-- MySQL 8
-- Node.js e Angular CLI (para o frontend)
+- Java 17 (o Maven vem junto: `./mvnw`)
+- MySQL 8+ rodando em `localhost:3306` (usuário `root`, sem senha, em dev)
+- Node.js e npm
+- Para os scripts de teste: `curl`, `jq`, `python3` e o cliente `mysql`
 
 ## Banco de dados
 
@@ -23,42 +19,70 @@ mysql -u root -e "CREATE DATABASE IF NOT EXISTS restaurante"
 mysql -u root restaurante < backend/dump.sql
 ```
 
-Banco usado: `restaurante` (usuário `root`, sem senha, em dev — ver `backend/src/main/resources/application.properties`).
+O `dump.sql` cria todas as tabelas (bairros, tipos_imoveis, imoveis, fotos_imoveis, usuarios, ofertas, contratos, favoritos) e traz só dados de exemplo: 4 bairros, 4 tipos e 15 imóveis disponíveis. Não traz usuários nem ofertas. A conexão fica em `backend/src/main/resources/application.properties`.
 
-## Rodar o backend
+## Configuração
+
+Copie `backend/mail.properties.example` para `backend/mail.properties` (fica fora do git) e preencha. Também dá para usar variáveis de ambiente:
+
+| Variável | Uso |
+|---|---|
+| `MAIL_USERNAME` | usuário SMTP do Mailgun |
+| `MAIL_PASSWORD` | senha SMTP do Mailgun |
+| `JWT_SECRET` | chave do JWT (mín. 32 caracteres; sem ela usa uma chave só de dev) |
+| `imobiliaria.email.contato` | para onde vai o contato "Entrar em contato" do imóvel (padrão `ariihyou12@gmail.com`; variável `IMOBILIARIA_EMAIL_CONTATO`) |
+
+## Rodar
 
 ```bash
 cd backend
-cp mail.properties.example mail.properties   # preencher com as credenciais SMTP
-mvn spring-boot:run                          # sobe em http://localhost:8080
+./mvnw spring-boot:run        # http://localhost:8080
 ```
-
-## Autenticação (JWT com java-jwt 4.4.0)
-
-- Cadastro: `POST /public/register` — login: `POST /public/login` (devolve o token)
-- Demais rotas protegidas: header `Authorization: Bearer <token>`
-- Teste rápido com o backend rodando: `cd backend && ./testar-jwt.sh` (requer curl e jq)
-
-## Variáveis de ambiente
-
-| Variável        | Uso                                           |
-|-----------------|-----------------------------------------------|
-| `MAIL_USERNAME` | usuário SMTP do Mailgun (ou em mail.properties) |
-| `MAIL_PASSWORD` | senha SMTP do Mailgun (ou em mail.properties)   |
-| `JWT_SECRET`    | chave do JWT (mín. 32 caracteres; tem padrão só para dev) |
-
-## Rodar o frontend
-
-Angular 22 com componentes standalone. A URL da API fica em `frontend/src/environments/` (`apiUrl: http://localhost:8080`); o backend libera CORS para `http://localhost:4200`.
 
 ```bash
 cd frontend
 npm install
-npx ng serve      # abre em http://localhost:4200 (o backend precisa estar rodando)
+npx ng serve                  # http://localhost:4200
 ```
 
-Tela atual: lista de imóveis (`GET /imoveis`) em cards. Login, filtros e ofertas ainda em construção.
+## Usuários de teste e scripts
 
----
+Com o backend rodando, `./testar-jwt.sh` cria os usuários de teste (senha `1234`):
 
-Histórico das aulas em github.com/2004ariel/JavaWeb
+- `admin@t.com` / `1234`: administrador
+- `user@t.com` / `1234`: cliente
+
+Qualquer pessoa também pode se cadastrar pela tela "Cadastrar" (vira cliente).
+
+Scripts em `backend/`, sempre com o backend rodando e depois do `testar-jwt.sh`. Cada um cria os próprios dados e apaga tudo no final:
+
+```bash
+cd backend
+./testar-jwt.sh       # autenticação e autorização
+./testar-cruds.sh     # CRUDs do admin (bairros, tipos, imóveis, fotos, usuários)
+./testar-ofertas.sh   # regras de ofertas e favoritos
+./testar-fluxo.sh     # fluxo completo oferta -> contrato
+```
+
+`./seed-teste.sh` popula a vitrine com imóveis e fotos (login com `admin@t.com` / `1234`; roda só uma vez, use `FORCAR=1` para repetir). É um script local, não versionado (está no `.gitignore`). Com o `dump.sql` ele não é necessário.
+
+## Perfis
+
+- **Visitante**: vitrine com filtros (bairro, finalidade, faixa de preço), ordenação por preço, paginação, detalhe e contato por e-mail.
+- **Cliente** (`USER`): faz ofertas, acompanha "Minhas ofertas", favoritos, vê e assina contratos.
+- **Admin** (`ADMIN`): CRUD de imóveis, fotos, bairros, tipos e usuários; gestão de ofertas e contratos; painel com totais e gráficos.
+
+## Fluxo principal e regras
+
+1. **Oferta**: o cliente faz a oferta no detalhe do imóvel. Só imóvel `DISPONIVEL` recebe oferta. O cliente pode ter só uma oferta `PENDENTE` por imóvel, e o imóvel aceita ofertas de vários clientes.
+2. **Aceitar** (admin): a oferta fica `ACEITA`, o imóvel fica `RESERVADO` e as outras ofertas pendentes do imóvel ficam `EM_ESPERA`. Se o admin recusar, a oferta fica `RECUSADA`.
+3. **Contrato** (admin): anexa o PDF a uma oferta aceita. O contrato nasce `AGUARDANDO_ASSINATURA`.
+4. **Aprovar** (admin): o contrato passa a aparecer para o cliente, que recebe um e-mail avisando.
+5. **Assinar** (cliente): o contrato fica `ASSINADO` e o imóvel fica `ALUGADO` ou `VENDIDO`, conforme o tipo da oferta. As demais ofertas do imóvel ficam `RECUSADA`.
+6. **Cancelar** (admin, antes da assinatura): o contrato fica `CANCELADO`, a oferta fica `CANCELADA`, o imóvel volta a `DISPONIVEL` e as ofertas em espera voltam a `PENDENTE`.
+
+## Observações
+
+- "Recusar contrato" na tela do admin usa o cancelamento: o status fica `CANCELADO` e o imóvel volta a `DISPONIVEL`.
+- No sandbox do Mailgun, o e-mail só é entregue para destinatários autorizados na conta. Por isso o contato do imóvel vai para `imobiliaria.email.contato`, com Reply-To do visitante.
+- Se o envio de e-mail falhar, a API devolve uma mensagem amigável. Na aprovação do contrato, a aprovação vale mesmo assim.
