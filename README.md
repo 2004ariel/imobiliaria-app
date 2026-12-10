@@ -2,7 +2,7 @@
 
 Sistema da Imobiliária Habitta (Panambi/RS): vitrine pública de imóveis, área do cliente (ofertas, favoritos, contratos) e área do administrador (cadastros, ofertas, contratos e painel).
 
-- **backend/**: Spring Boot 4.1 (Java 17), MySQL, JPA, Spring Security + JWT (java-jwt), e-mail com Mailgun + Thymeleaf. Porta 8080.
+- **backend/**: Spring Boot 4.1 (Java 17), MySQL, JPA, Spring Security + JWT (java-jwt), e-mail por SMTP (Gmail com senha de app ou Mailgun) + Thymeleaf. Porta 8080.
 - **frontend/**: Angular 22 (componentes standalone). Porta 4200.
 
 ## Pré-requisitos
@@ -27,8 +27,9 @@ Copie `backend/mail.properties.example` para `backend/mail.properties` (fica for
 
 | Variável | Uso |
 |---|---|
-| `MAIL_USERNAME` | usuário SMTP do Mailgun |
-| `MAIL_PASSWORD` | senha SMTP do Mailgun |
+| `MAIL_HOST` / `MAIL_PORT` | servidor SMTP (padrão `smtp.mailgun.org`, `587`; para Gmail, `smtp.gmail.com`) |
+| `MAIL_USERNAME` | usuário SMTP (no Gmail, o próprio endereço; ele vira o remetente) |
+| `MAIL_PASSWORD` | senha SMTP (no Gmail, uma senha de app, não a senha da conta) |
 | `JWT_SECRET` | chave do JWT (mín. 32 caracteres; sem ela usa uma chave só de dev) |
 | `imobiliaria.email.contato` | para onde vai o contato "Entrar em contato" do imóvel (padrão `ariihyou12@gmail.com`; variável `IMOBILIARIA_EMAIL_CONTATO`) |
 
@@ -85,5 +86,6 @@ cd backend
 
 - "Recusar contrato" na tela do admin usa o cancelamento: o status fica `CANCELADO` e o imóvel volta a `DISPONIVEL`.
 - Fotos de exemplo dos imóveis: [Pexels](https://www.pexels.com/license/) (ficam em `backend/uploads/`, fora do git).
-- No sandbox do Mailgun, o e-mail só é entregue para destinatários autorizados na conta. Por isso o contato do imóvel vai para `imobiliaria.email.contato`, com Reply-To do visitante.
+- O contato do imóvel vai para `imobiliaria.email.contato`, com Reply-To do visitante.
+- Recomendado enviar pelo SMTP do Gmail (senha de app). O sandbox do Mailgun só entrega para destinatários autorizados e o Gmail recusa as mensagens dele por DMARC (`550 5.7.40`): o Mailgun aceita, mas o e-mail não chega.
 - Se o envio de e-mail falhar, a API devolve uma mensagem amigável. Na aprovação do contrato, a aprovação vale mesmo assim.

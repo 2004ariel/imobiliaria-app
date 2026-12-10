@@ -1,6 +1,16 @@
-# Copie para mail.properties (fora do git) e preencha com as credenciais SMTP do Mailgun
-MAIL_USERNAME=seu-usuario@sandboxXXXX.mailgun.org
-MAIL_PASSWORD=sua-senha-smtp
-# Opcional: para onde vai o contato "saber mais" (padrão ariihyou12@gmail.com).
-# No sandbox do Mailgun só chega em destinatário autorizado.
+# Copie para mail.properties (fora do git) e preencha. Nunca commite este arquivo preenchido.
+
+# Opção recomendada: SMTP do Gmail com senha de app
+# (Conta Google > Segurança > Verificação em duas etapas > Senhas de app)
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=seu-email@gmail.com
+MAIL_PASSWORD=senha-de-app-de-16-letras
+
+# Alternativa: Mailgun sandbox (o Gmail costuma recusar por DMARC, erro 5.7.40)
+# MAIL_HOST=smtp.mailgun.org
+# MAIL_USERNAME=seu-usuario@sandboxXXXX.mailgun.org
+# MAIL_PASSWORD=sua-senha-smtp
+
+# Opcional: para onde vai o contato "saber mais" (padrão ariihyou12@gmail.com)
 # imobiliaria.email.contato=contato@suaimobiliaria.com
