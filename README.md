@@ -1,6 +1,6 @@
-# Imobiliária — Trabalho Final (Programação Web IV, IFFar)
+# Imobiliária Habitta — Trabalho Final (Programação Web IV, IFFar)
 
-Sistema de imobiliária: vitrine pública de imóveis, área do cliente (ofertas, favoritos, contratos) e área do administrador (cadastros, ofertas, contratos e painel).
+Sistema da Imobiliária Habitta (Panambi/RS): vitrine pública de imóveis, área do cliente (ofertas, favoritos, contratos) e área do administrador (cadastros, ofertas, contratos e painel).
 
 - **backend/**: Spring Boot 4.1 (Java 17), MySQL, JPA, Spring Security + JWT (java-jwt), e-mail com Mailgun + Thymeleaf. Porta 8080.
 - **frontend/**: Angular 22 (componentes standalone). Porta 4200.
@@ -84,5 +84,6 @@ cd backend
 ## Observações
 
 - "Recusar contrato" na tela do admin usa o cancelamento: o status fica `CANCELADO` e o imóvel volta a `DISPONIVEL`.
+- Fotos de exemplo dos imóveis: [Pexels](https://www.pexels.com/license/) (ficam em `backend/uploads/`, fora do git).
 - No sandbox do Mailgun, o e-mail só é entregue para destinatários autorizados na conta. Por isso o contato do imóvel vai para `imobiliaria.email.contato`, com Reply-To do visitante.
 - Se o envio de e-mail falhar, a API devolve uma mensagem amigável. Na aprovação do contrato, a aprovação vale mesmo assim.

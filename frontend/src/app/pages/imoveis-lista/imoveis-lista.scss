@@ -1,76 +1,212 @@
-// barra de filtros: cartão arredondado com sombra
+// hero em degradê turquesa; a barra de filtros sobe por cima da base dele
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+  padding: 56px 48px 96px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.18), transparent 45%),
+    linear-gradient(135deg, var(--cor), var(--cor-escura));
+  color: #fff;
+
+  h1 {
+    margin: 0 0 10px;
+    max-width: 620px;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.1;
+  }
+}
+
+.hero-marca {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.hero-sub {
+  margin: 0;
+  font-size: 1.1rem;
+  opacity: 0.92;
+}
+
+.hero-indicadores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 10px 16px;
+    border-radius: var(--raio);
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 0.85rem;
+  }
+
+  strong {
+    display: block;
+    font-size: 1.15rem;
+  }
+}
+
+// filtros: 1ª linha finalidade/tipo/bairro/preços; 2ª linha dormitórios, ordenar e botões
 .filtros {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 0 16px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0 14px;
   align-items: end;
+  margin: -64px 24px 48px;
+  padding: 18px 22px 2px;
   background: #fff;
   border: 1px solid var(--borda);
   border-radius: 24px;
   box-shadow: var(--sombra-forte);
-  padding: 20px 24px 4px;
-  margin-bottom: 28px;
 
-  .campo label {
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+  .campo {
+    margin-bottom: 14px;
+
+    label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    input,
+    select {
+      height: 42px;
+      padding: 0 12px;
+    }
+  }
+
+  .campo-menor {
+    order: 1;
+
+    input,
+    select {
+      height: 36px;
+      padding: 0 10px;
+      font-size: 0.9rem;
+    }
   }
 }
 
 .acoes-filtro {
+  order: 2;
+  grid-column: span 3;
   display: flex;
+  justify-content: flex-end;
   gap: 8px;
-  margin-bottom: 16px;
-
-  .btn {
-    flex: 1;
-  }
+  margin-bottom: 14px;
 }
 
-// 4 colunas no desktop, 2 no tablet, 1 no celular
 .cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 40px 24px;
 }
 
+// por que a Habitta
+.porque {
+  margin-top: 72px;
+  padding-top: 48px;
+  border-top: 1px solid var(--borda);
+}
+
+.porque-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+
+  article {
+    padding: 24px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    background: #fff;
+    box-shadow: var(--sombra);
+  }
+
+  svg {
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    border-radius: 12px;
+    background: var(--cor-clara);
+    fill: none;
+    stroke: var(--cor-escura);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  h3 {
+    margin: 14px 0 6px;
+    font-size: 1.05rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 0.92rem;
+  }
+}
+
 @media (max-width: 1100px) {
   .cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  .filtros {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .acoes-filtro {
+    grid-column: span 1;
+  }
 }
 
 @media (max-width: 860px) {
-  .cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 560px) {
-  .cards {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
+  .cards,
   .filtros {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 12px;
-    border-radius: var(--raio);
-    padding: 16px 16px 0;
-
-    .campo {
-      margin-bottom: 12px;
-    }
-
-    .campo input,
-    .campo select {
-      padding: 9px 10px;
-    }
   }
 
   .acoes-filtro {
     grid-column: 1 / -1;
+  }
+
+  .porque-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding: 32px 20px 80px;
+    border-radius: var(--raio);
+  }
+
+  .filtros {
+    margin: -56px 0 40px;
+    padding: 14px 14px 0;
+    gap: 0 10px;
+    border-radius: var(--raio);
+  }
+
+  .acoes-filtro .btn {
+    flex: 1;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 }
 

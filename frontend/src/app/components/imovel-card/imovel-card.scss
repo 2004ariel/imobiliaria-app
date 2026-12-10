@@ -86,7 +86,9 @@
     margin: 0 0 2px;
     font-size: 1rem;
     font-weight: 600;
-    overflow-wrap: anywhere;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   p {
@@ -138,6 +140,20 @@
   &:disabled {
     opacity: 0.6;
     cursor: wait;
+  }
+}
+
+// vendido/alugado/reservado: foto esmaecida e selo discreto
+.indisponivel {
+  .foto-capa,
+  .foto-placeholder {
+    opacity: 0.85;
+  }
+
+  .selo-status {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--texto-suave);
+    font-weight: 500;
   }
 }
 

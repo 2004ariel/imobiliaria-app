@@ -38,7 +38,34 @@ h3 {
 
 h2 {
   font-size: 1.6rem;
-  margin: 8px 0 20px;
+  margin: 8px 0 28px;
+}
+
+// títulos de página (h2 direto na página): peso 700 + traço turquesa curto embaixo
+main h2:first-child,
+.titulo-pagina {
+  position: relative;
+  padding-bottom: 12px;
+  font-weight: 700;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--cor);
+  }
+}
+
+.form-card h2::after {
+  content: none;
+}
+
+.subtitulo-form {
+  margin: -16px 0 20px;
 }
 
 a {

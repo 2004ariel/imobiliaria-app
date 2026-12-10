@@ -109,7 +109,7 @@ public class ContratoService {
         try {
             emailService.enviarEmailComTemplate(
                 oferta.getUsuario().getEmail(),
-                "Seu contrato está disponível para assinatura",
+                "Imobiliária Habitta: seu contrato está disponível para assinatura",
                 "email/contrato",
                 Map.of("cliente", oferta.getUsuario(), "imovel", oferta.getImovel(), "oferta", oferta));
             contrato.setEmailEnviado(true);

@@ -1,4 +1,4 @@
-<article class="card">
+<article class="card" [class.indisponivel]="imovel().status !== 'DISPONIVEL'">
   <a class="card-link" [routerLink]="['/imoveis', imovel().id]">
     <div class="foto">
       @if (imovel().fotoCapa; as capa) {
@@ -14,8 +14,8 @@
       </div>
     </div>
     <div class="card-corpo">
-      <h3>{{ imovel().titulo }}</h3>
-      <p class="tipo">{{ imovel().tipoImovel?.nome ?? 'Tipo não informado' }}</p>
+      <h3 [title]="imovel().titulo">{{ imovel().titulo }}</h3>
+      <p class="tipo">{{ imovel().tipoImovel?.nome ?? 'Tipo não informado' }}@if (imovel().dormitorios) { · {{ imovel().dormitorios }} dorm.}</p>
       <p class="bairro">
         {{ imovel().bairro?.nome ?? 'Bairro não informado' }}@if (imovel().bairro?.cidade) { · {{ imovel().bairro?.cidade }}}
       </p>

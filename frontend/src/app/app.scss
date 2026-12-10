@@ -1,17 +1,94 @@
+// sticky footer: o rodapé fica no fim da página mesmo com pouco conteúdo
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 main {
+  flex: 1 0 auto;
+  width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 32px 40px 48px;
+  padding: 40px 40px 64px;
+}
+
+.rodape {
+  flex-shrink: 0;
+  background: #f7f7f7;
+  border-top: 1px solid var(--borda);
+  color: var(--texto-suave);
+  font-size: 0.88rem;
+}
+
+.rodape-conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 40px 12px;
+}
+
+.rodape-base {
+  padding-top: 12px;
+  padding-bottom: 24px;
+  border-top: 1px solid var(--borda);
+}
+
+.rodape-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cor-escura);
+  font-size: 1.15rem;
+  text-decoration: none;
+
+  svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.rodape-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+
+  a {
+    color: var(--texto);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.rodape a:not(.rodape-logo) {
+  color: var(--texto);
 }
 
 @media (max-width: 900px) {
   main {
-    padding: 24px;
+    padding: 32px 24px 48px;
+  }
+
+  .rodape-conteudo {
+    padding-left: 24px;
+    padding-right: 24px;
   }
 }
 
 @media (max-width: 600px) {
   main {
-    padding: 16px;
+    padding: 20px 16px 40px;
+  }
+
+  .rodape-conteudo {
+    padding-left: 16px;
+    padding-right: 16px;
   }
 }

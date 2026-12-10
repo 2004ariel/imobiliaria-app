@@ -1,6 +1,26 @@
-<h2>Imóveis</h2>
+<!-- hero: só na vitrine -->
+<section class="hero">
+  <div class="hero-texto">
+    <p class="hero-marca">Imobiliária Habitta</p>
+    <h1>Encontre o seu lugar em Panambi</h1>
+    <p class="hero-sub">Casas, apartamentos e terrenos para alugar ou comprar</p>
+  </div>
+  <ul class="hero-indicadores">
+    @if (!carregando() && !erro()) {
+      <li><strong>{{ totalElementos() }}</strong> imóveis</li>
+    } @else {
+      <li><strong>Imóveis</strong> para venda e aluguel</li>
+    }
+    @if (bairros().length > 0) {
+      <li><strong>{{ bairros().length }}</strong> bairros</li>
+    } @else {
+      <li><strong>Bairros</strong> de toda a cidade</li>
+    }
+    <li><strong>Atendimento</strong> direto</li>
+  </ul>
+</section>
 
-<form class="filtros" [formGroup]="filtros" (ngSubmit)="aplicarFiltros()">
+<form class="filtros"  [formGroup]="filtros" (ngSubmit)="aplicarFiltros()">
   <div class="campo">
     <label for="finalidade">Finalidade</label>
     <select id="finalidade" formControlName="finalidade">
@@ -30,7 +50,7 @@
     </select>
   </div>
 
-  <div class="campo">
+  <div class="campo campo-menor">
     <label for="dormitorios">Dormitórios (mín.)</label>
     <input id="dormitorios" type="number" min="0" formControlName="dormitorios" />
   </div>
@@ -45,7 +65,7 @@
     <input id="precoMax" type="number" min="0" formControlName="precoMax" placeholder="R$" />
   </div>
 
-  <div class="campo">
+  <div class="campo campo-menor">
     <label for="sort">Ordenar por</label>
     <select id="sort" formControlName="sort" (change)="aplicarFiltros()">
       <option value="">Padrão</option>
@@ -61,6 +81,8 @@
     <button type="button" class="btn btn-secundario" (click)="limparFiltros()">Limpar</button>
   </div>
 </form>
+
+<h2 class="titulo-pagina">Imóveis</h2>
 
 @if (erroSelects()) {
   <p class="msg msg-aviso">{{ erroSelects() }}</p>
@@ -93,3 +115,25 @@
     </nav>
   }
 }
+
+<!-- por que a Habitta (estático) -->
+<section class="porque">
+  <h2 class="titulo-pagina">Por que a Habitta?</h2>
+  <div class="porque-cards">
+    <article>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z" /><path d="m8.5 12 2.5 2.5 4.5-5" /></svg>
+      <h3>Imóveis verificados</h3>
+      <p>Cada imóvel é conferido pela nossa equipe antes de entrar na vitrine, com fotos e dados atualizados.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V7a5 5 0 0 1 10 0v4" /><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M12 15v2" /></svg>
+      <h3>Negociação transparente</h3>
+      <p>Faça sua oferta online e acompanhe cada etapa: pendente, aceita ou recusada, sem surpresas.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z" /><path d="M14 3v5h5" /><path d="m9 15 2 2 4-4" /></svg>
+      <h3>Contrato digital</h3>
+      <p>Receba o contrato por e-mail, leia o PDF e assine pela área do cliente, de onde estiver.</p>
+    </article>
+  </div>
+</section>
