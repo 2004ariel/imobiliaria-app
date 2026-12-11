@@ -12,5 +12,5 @@ MAIL_PASSWORD=senha-de-app-de-16-letras
 # MAIL_USERNAME=seu-usuario@sandboxXXXX.mailgun.org
 # MAIL_PASSWORD=sua-senha-smtp
 
-# Opcional: para onde vai o contato "saber mais" (padrão ariihyou12@gmail.com)
+# Opcional: para onde vai o contato "saber mais" (sem isso vai para contato@habitta.example, que não existe)
 # imobiliaria.email.contato=contato@suaimobiliaria.com
