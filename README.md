@@ -122,11 +122,11 @@
 ## 🏗️ Arquitetura
 
 ```mermaid
-flowchart LR
+flowchart TB
     U([👤 Navegador]) --> P
 
     subgraph F["Frontend · Angular 22 · :4200"]
-        direction TB
+        direction LR
         P[Páginas standalone<br/>+ signals] --> S[Services]
         S --> I[Interceptor JWT]
         G[Guards de rota] -.-> P
@@ -135,7 +135,7 @@ flowchart LR
     I -- "REST + Bearer" --> SEC
 
     subgraph B["Backend · Spring Boot 4 · :8080"]
-        direction TB
+        direction LR
         SEC[Spring Security<br/>filtro JWT] --> C[Controllers]
         C --> SV[Services<br/>regras de negócio]
         SV --> R[Repositories JPA]
@@ -155,7 +155,6 @@ flowchart LR
 
 ```mermaid
 stateDiagram-v2
-    direction LR
     [*] --> PENDENTE: cliente faz oferta
     PENDENTE --> ACEITA: admin aceita
     PENDENTE --> RECUSADA: admin recusa
