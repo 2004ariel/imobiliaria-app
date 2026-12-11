@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Imobiliária Habitta">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0fb5a8"/>
+      <stop offset="1" stop-color="#0b8f85"/>
+    </linearGradient>
+    <radialGradient id="luz" cx="0.85" cy="0.1" r="0.6">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="320" rx="24" fill="url(#g)"/>
+  <rect width="1280" height="320" rx="24" fill="url(#luz)"/>
+  <!-- casas estilizadas ao fundo -->
+  <g fill="#ffffff" opacity="0.10">
+    <path d="M900 320V190l80-60 80 60v130z"/>
+    <path d="M1040 320V160l90-70 90 70v160z"/>
+    <path d="M820 320v-90l55-42 55 42v90z"/>
+  </g>
+  <!-- logo -->
+  <g transform="translate(96 96)">
+    <rect width="128" height="128" rx="34" fill="#ffffff"/>
+    <path d="M32 62 64 36l32 26v34a4 4 0 0 1-4 4H74V78H54v22H36a4 4 0 0 1-4-4z" fill="#0fb5a8"/>
+  </g>
+  <g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" fill="#ffffff">
+    <text x="262" y="128" font-size="22" font-weight="600" letter-spacing="4" opacity="0.85">IMOBILIÁRIA</text>
+    <text x="258" y="196" font-size="76" font-weight="800" letter-spacing="-2">Habitta</text>
+    <text x="262" y="238" font-size="24" opacity="0.92">Encontre o seu lugar em Panambi · venda e aluguel de imóveis</text>
+  </g>
+</svg>
